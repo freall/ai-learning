@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>体育比赛中的学问｜儿童互动动画课</title>
+  <meta name="description" content="面向小朋友的数学互动动画网页：单败淘汰赛、单循环赛、点线图推理、2-1-0与3-1-0积分制。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero__badge">🎓 三年级数学思维 · 动画互动课</div>
+      <div class="hero__content">
+        <div>
+          <h1>体育比赛中的学问</h1>
+          <p class="hero__lead">
+            跟着小教练 <strong>跳跳</strong> 一起学会：比赛到底要打几场、为什么要除以 2、积分是怎么算出来的，最后还能闯关做题拿奖杯！
+          </p>
+          <div class="hero__actions">
+            <a href="#lesson-grid" class="btn btn--primary">开始上课</a>
+            <a href="#practice" class="btn btn--ghost">直接练习</a>
+          </div>
+        </div>
+        <div class="coach-card">
+          <div class="coach-card__emoji">🏆</div>
+          <h2>今日任务</h2>
+          <ul>
+            <li>认识 4 种比赛知识</li>
+            <li>看懂 3 类动画演示</li>
+            <li>完成 5 道互动练习</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero__decor hero__decor--left"></div>
+      <div class="hero__decor hero__decor--right"></div>
+    </header>
+
+    <main>
+      <section class="intro card">
+        <div>
+          <h2>这一课会学什么？</h2>
+          <p>
+            我们把复杂的比赛规则变成看得见、摸得着的小动画。你可以点击按钮，一步一步看见：队伍怎么比赛、场数怎么累计、分数为什么会变化。
+          </p>
+        </div>
+        <div class="chip-list">
+          <span class="chip">单败淘汰赛</span>
+          <span class="chip">单循环赛</span>
+          <span class="chip">点线图推理</span>
+          <span class="chip">2-1-0 积分制</span>
+          <span class="chip">3-1-0 积分制</span>
+        </div>
+      </section>
+
+      <section id="lesson-grid" class="lesson-grid">
+        <article class="lesson card" id="elimination-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">第一关</p>
+              <h2>单败淘汰赛</h2>
+            </div>
+            <span class="pill pill--pink">每场淘汰 1 队</span>
+          </div>
+          <p class="section-text">想象有很多小队来闯关，每比完一场，就有 1 支队伍离开。一直比到只剩下冠军！</p>
+
+          <div class="control-row">
+            <label for="eliminationTeams">队伍数量：<span id="eliminationTeamsValue">6</span></label>
+            <input id="eliminationTeams" type="range" min="2" max="12" value="6" />
+          </div>
+
+          <div class="arena" id="eliminationArena" aria-live="polite"></div>
+
+          <div class="mini-dashboard">
+            <div class="mini-stat">
+              <span>已经比了</span>
+              <strong id="eliminationMatchCount">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span>剩余队伍</span>
+              <strong id="eliminationRemaining">6</strong>
+            </div>
+            <div class="mini-stat mini-stat--accent">
+              <span>规律</span>
+              <strong id="eliminationFormula">总场数 = 6 - 1 = 5</strong>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn--primary" id="eliminationStep">进行一场比赛</button>
+            <button class="btn btn--soft" id="eliminationReset">重新开始</button>
+          </div>
+
+          <div class="explain-box" id="eliminationExplain">
+            每进行 1 场比赛，就会淘汰 1 支队伍。原来有 6 支队伍，要一直淘汰到只剩 1 支，所以一共要淘汰 5 次，也就是比赛 5 场。
+          </div>
+        </article>
+
+        <article class="lesson card" id="roundRobin-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">第二关</p>
+              <h2>单循环赛</h2>
+            </div>
+            <span class="pill pill--blue">每两队都要比 1 场</span>
+          </div>
+          <p class="section-text">这次更公平，每个队都要和别的队碰一次面。一起数一数，会出现多少条比赛连线？</p>
+
+          <div class="control-row">
+            <label for="roundRobinTeams">队伍数量：<span id="roundRobinTeamsValue">5</span></label>
+            <input id="roundRobinTeams" type="range" min="3" max="8" value="5" />
+          </div>
+
+          <div class="round-robin-board">
+            <div class="round-robin-stage" id="roundRobinStage"></div>
+            <svg id="roundRobinLines" class="round-robin-lines" viewBox="0 0 360 280" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="mini-dashboard">
+            <div class="mini-stat">
+              <span>已经连线</span>
+              <strong id="roundRobinCount">0</strong>
+            </div>
+            <div class="mini-stat mini-stat--accent">
+              <span>规律</span>
+              <strong id="roundRobinFormula">5 × 4 ÷ 2 = 10</strong>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn--primary" id="roundRobinStep">显示下一场</button>
+            <button class="btn btn--soft" id="roundRobinReset">重新排赛程</button>
+          </div>
+
+          <div class="explain-box" id="roundRobinExplain">
+            每两个队之间只比 1 场。如果先按“每个队都和其他队比”，会数重 2 次，所以最后要除以 2。
+          </div>
+        </article>
+
+        <article class="lesson card" id="graph-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">第三关</p>
+              <h2>点线图推理</h2>
+            </div>
+            <span class="pill pill--yellow">用线找答案</span>
+          </div>
+          <p class="section-text">例题：A、B、C、D、E 五位同学进行循环赛。已知 A 赛了 4 场，B 赛了 3 场，C 赛了 2 场，D 赛了 1 场，问 E 赛了几场？</p>
+
+          <div class="graph-board">
+            <svg id="graphSvg" viewBox="0 0 340 240" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+
+          <div class="stepper-card">
+            <div class="step-text" id="graphExplain">点代表同学，线代表比赛。先从最容易确定的人开始！</div>
+            <div class="button-row">
+              <button class="btn btn--primary" id="graphNext">下一步推理</button>
+              <button class="btn btn--soft" id="graphReset">重看一遍</button>
+            </div>
+          </div>
+
+          <div class="answer-banner" id="graphAnswer">准备好了吗？看看最后能不能推出 E 的场数。</div>
+        </article>
+
+        <article class="lesson card" id="points-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">第四关</p>
+              <h2>积分制</h2>
+            </div>
+            <span class="pill pill--green">分数也有规律</span>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab is-active" data-tab="twoOneZero" role="tab" aria-selected="true">2-1-0 积分制</button>
+            <button class="tab" data-tab="threeOneZero" role="tab" aria-selected="false">3-1-0 积分制</button>
+          </div>
+
+          <div class="tab-panel is-active" id="twoOneZero">
+            <p class="section-text">胜 2 分，平局双方各 1 分，负 0 分。每场比赛的总分都固定是 <strong>2 分</strong>！</p>
+            <div class="score-showcase">
+              <div class="score-ball win">胜 +2</div>
+              <div class="score-ball draw">平 +1</div>
+              <div class="score-ball lose">负 +0</div>
+            </div>
+            <div class="control-row">
+              <label for="twoOneZeroMatches">比赛场数：<span id="twoOneZeroMatchesValue">15</span></label>
+              <input id="twoOneZeroMatches" type="range" min="1" max="25" value="15" />
+            </div>
+            <div class="formula-panel">
+              <div class="formula-panel__value" id="twoOneZeroTotal">总积分 = 15 × 2 = 30</div>
+              <p>不管每一场是谁赢，只要采用 2-1-0 积分制，每场总分都不会变。</p>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="threeOneZero">
+            <p class="section-text">胜 3 分，平局双方各 1 分，负 0 分。分出胜负时总分是 <strong>3 分</strong>，平局时总分是 <strong>2 分</strong>。</p>
+            <div class="control-row">
+              <label for="threeOneZeroActual">实际总积分：<span id="threeOneZeroActualValue">41</span></label>
+              <input id="threeOneZeroActual" type="range" min="30" max="45" value="41" />
+            </div>
+            <div class="formula-panel">
+              <div class="formula-panel__value" id="threeOneZeroSummary">最高总分 45，少了 4 分，所以平局 4 场。</div>
+              <p>以 6 支球队单循环赛为例，一共有 15 场。假如全都分出胜负，总分应该是 15 × 3 = 45。</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="practice" class="practice card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">终极闯关</p>
+            <h2>互动练习区</h2>
+          </div>
+          <span class="pill pill--purple">答对会放烟花</span>
+        </div>
+        <p class="section-text">每道题都可以点选答案。答对时会出现庆祝动画，全部做完还能得到“比赛小达人”称号！</p>
+
+        <div class="practice-progress">
+          <div class="practice-progress__bar"><span id="practiceProgressBar"></span></div>
+          <strong id="practiceProgressText">0 / 5</strong>
+        </div>
+
+        <div id="quizList" class="quiz-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>做题口诀：<strong>淘汰看少几队，循环看两两配，对分先想总分，再看有没有平！</strong></p>
+      <p class="footer__small">适配手机浏览 · 点击交互 · 支持触屏</p>
+    </footer>
+  </div>
+
+  <div class="celebration" id="celebration" aria-hidden="true">
+    <div class="celebration__card">
+      <div class="celebration__icon">🎉</div>
+      <h3 id="celebrationTitle">答对啦！</h3>
+      <p id="celebrationText">你真棒，继续下一题！</p>
+      <button class="btn btn--primary" id="celebrationClose">继续闯关</button>
+    </div>
+    <div id="confettiLayer" class="confetti-layer"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
